@@ -801,14 +801,26 @@ setInterval(()=>{
   };
   window.MCP_buyPremium = function(productId){
     try{
-      if(window.AndroidBilling && typeof window.AndroidBilling.buy === 'function'){
-        window.AndroidBilling.buy(productId);
-        return true;
-      }
-    }catch(e){}
+
+        var plan =
+            productId === 'premium_anual_30000'
+            ? 'anual'
+            : 'mensual';
+
+        if(window.AndroidBridge &&
+           typeof window.AndroidBridge.comprarPremium === 'function'){
+
+            window.AndroidBridge.comprarPremium(plan);
+            return true;
+        }
+
+    }catch(e){
+        console.log(e);
+    }
+
     alert('Compra disponible en la app de Google Play.\nAbre Manejo Clima Ponedora desde Google Play para suscribirte a Premium.');
     return false;
-  };
+};
   window.MCP_setPremiumFromNative = function(activo){
     try{ localStorage.setItem('premium_activo', activo ? 'true' : 'false'); }catch(e){}
     try{ if(typeof mostrarEstadoPremium === 'function') mostrarEstadoPremium(); }catch(e){}
